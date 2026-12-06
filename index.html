@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Belmana · AI Engineer</title>
+<meta name="description" content="Jason Belmana, AI Engineer. LLM pipelines in a live lending product, and tooling that checks what coding agents report.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="./">Jason Belmana</a>
+  <nav aria-label="Site">
+    <a href="lendmatrix.html">LendMatrix</a>
+    <a href="agent-tooling.html">Agent tooling</a>
+    <a href="https://github.com/jbelmana">GitHub</a>
+    <a href="https://www.linkedin.com/in/jasonbelmana">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Jason Belmana, AI Engineer</h1>
+  <p class="lede">I build LLM pipelines and the tooling that checks what coding agents tell me. I'm looking for a remote AI Engineer role in the US.</p>
+  <p>Two pieces of work are written up here. One is a product with paying customers. The other is the tooling I built around the coding agents I use every day.</p>
+
+  <h2>Case studies</h2>
+  <ul class="cards">
+    <li>
+      <a href="lendmatrix.html">LendMatrix</a>
+      <p>Software that merchant cash advance lenders use to run their deals. Covers the LLM pipeline and who wrote what.</p>
+    </li>
+    <li>
+      <a href="agent-tooling.html">Agent tooling</a>
+      <p>Hooks that stop a coding agent before it does the wrong thing, two checkers I built and later retired, and a small eval harness.</p>
+    </li>
+  </ul>
+
+  <h2>Code you can read</h2>
+  <ul class="cards">
+    <li>
+      <a href="https://github.com/jbelmana/agent-evals">agent-evals</a>
+      <p>Eleven small test tasks for a coding agent, checked with text search and git. Every recorded run has passed, so it shows the method and not a caught regression.</p>
+    </li>
+    <li>
+      <a href="https://github.com/jbelmana/agentic-harness-patterns">agentic-harness-patterns</a>
+      <p>The hook that blocks a write that would take a code file over 200 lines, and a relay that hands work to a fresh session when context fills up.</p>
+    </li>
+    <li>
+      <a href="https://github.com/jbelmana/closeout-truth">closeout-truth</a><span class="tag">archived</span>
+      <p>Read Claude Code transcripts, pulled out claims like "merged #42" and checked each one against git and GitHub.</p>
+    </li>
+    <li>
+      <a href="https://github.com/jbelmana/harness-health">harness-health</a><span class="tag">archived</span>
+      <p>Watched my agent setup with 11 check modules. It treated a check that looked at nothing as a failure.</p>
+    </li>
+  </ul>
+  <p class="note">I retired the two archived repos in November 2026 when I rebuilt my agent setup. The LendMatrix code is private, and so is about 99% of my contribution graph.</p>
+
+  <h2>Background</h2>
+  <p>I did a full-stack bootcamp at Tech Elevator in 2022 and then worked as a full-stack engineer at Frontline Advisory Group.</p>
+  <p>Since 2014 I've also done the medical billing and the monthly books at a physical therapy clinic, and I build its software. I automated that close so a re-run can't double-post anything. I check agent work the same way: it has to be safe to run twice.</p>
+
+  <h2>What I work in</h2>
+  <p>TypeScript, Node.js, the Claude API, MCP integrations, Postgres with Prisma, BullMQ and GitHub Actions.</p>
+</main>
+
+<footer class="site">
+  The best way to reach me is <a href="https://www.linkedin.com/in/jasonbelmana">LinkedIn</a>. I'm in Florida, on US Eastern time. · <a href="https://github.com/jbelmana">github.com/jbelmana</a>
+</footer>
+</body>
+</html>

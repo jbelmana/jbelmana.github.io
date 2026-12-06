@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LendMatrix · Jason Belmana</title>
+<meta name="description" content="Case study: LendMatrix, software for merchant cash advance lenders. What it does, the LLM pipeline, and who wrote what.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="./">Jason Belmana</a>
+  <nav aria-label="Site">
+    <a href="lendmatrix.html" aria-current="page">LendMatrix</a>
+    <a href="agent-tooling.html">Agent tooling</a>
+    <a href="https://github.com/jbelmana">GitHub</a>
+    <a href="https://www.linkedin.com/in/jasonbelmana">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+  <h1>LendMatrix</h1>
+  <p class="lede">LendMatrix is software that merchant cash advance lenders use to run their deals. A merchant cash advance is short-term funding for a small business, repaid out of its daily sales. The product has paying customers.</p>
+
+  <h2>What it does</h2>
+  <p>A lender takes in an application, collects the merchant's documents, underwrites the deal, sends an offer and then services what it funds. Each lender is a separate tenant with its own users and roles, and billing runs through Stripe.</p>
+
+  <h2>Who wrote what</h2>
+  <p>I co-founded LendMatrix and I'm its architect. For the first six months it was mostly me. A second engineer joined in April 2026. We co-own the code now, and CODEOWNERS lists both of us.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Measure</th><th>Mine</th><th>How it was counted</th></tr></thead>
+    <tbody>
+      <tr><td>Lines in the code today</td><td class="num">about 70%</td><td>git blame over 7,907 source files, December 2026</td></tr>
+      <tr><td>Commits on main</td><td class="num">about 52%</td><td>Both repos, merge commits left out</td></tr>
+      <tr><td>Commits since he joined</td><td class="num">about 33%</td><td>His share is about 57%</td></tr>
+      <tr><td>Merged pull requests</td><td class="num">about 31%</td><td>His share is about 60%. I pushed straight to main before he joined</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>These measure different things, so I give all four. Most of the code that's there is mine. Since April he has done more of the day-to-day work than I have.</p>
+  <p>I wrote most of it with Claude Code, so "my lines" means lines committed under my name. A third person set up the original scaffold in the first week.</p>
+  <p>The parts I created include sign-in and roles, the tenant checks, Stripe billing and the LLM services.</p>
+
+  <h2>The LLM pipeline</h2>
+  <p>Merchants send bank statements and other documents, and they arrive messy. The pipeline reads them and gives the underwriter a starting point.</p>
+  <ol class="flow">
+    <li>Documents come in with an application.</li>
+    <li>Claude extracts the fields. It has to answer through a tool call with a fixed schema. If it doesn't, or the reply is cut off, the call fails.</li>
+    <li>Extractions with confidence above 0.92 go straight through. The rest wait in a review queue for a person.</li>
+    <li>The extracted data feeds underwriting scoring.</li>
+  </ol>
+  <p>Some of the work around the pipeline:</p>
+  <ul>
+    <li>Each tenant has its own daily and monthly token caps and a monthly spend cap.</li>
+    <li>AI spend is metered, and the metering has its own tests.</li>
+    <li>The extraction schemas are code in the repo and go through review like any other change.</li>
+  </ul>
+
+  <h2>What it's built with</h2>
+  <p>The UI is React and Next.js with Chakra UI. The services are Node and TypeScript on Postgres through Prisma, with BullMQ for background jobs. It uses Stripe, Plaid, Clerk and Sentry, deploys to Render, and runs its checks in GitHub Actions.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Size on 6 December 2026</th><th>Count</th></tr></thead>
+    <tbody>
+      <tr><td>Database models</td><td class="num">345</td></tr>
+      <tr><td>SQL migrations</td><td class="num">400</td></tr>
+      <tr><td>Test files, services and UI</td><td class="num">6,365</td></tr>
+      <tr><td>CI workflow files</td><td class="num">32</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Counted from the main branch of both repos. These are totals for the whole codebase, not my share of it.</p>
+
+  <h2>What I can't show here</h2>
+  <p>The code is private because it's a commercial product. I haven't put customer names, customer counts or revenue on this page. I can walk through the architecture and the pipeline on a call. <a href="https://www.linkedin.com/in/jasonbelmana">LinkedIn</a> is the best way to reach me.</p>
+</main>
+
+<footer class="site">
+  <a href="./">Home</a> · <a href="agent-tooling.html">Next: agent tooling</a>
+</footer>
+</body>
+</html>
