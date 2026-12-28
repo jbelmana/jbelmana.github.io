@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LendMatrix · Jason Belmana</title>
-<meta name="description" content="Case study: LendMatrix, software for merchant cash advance lenders. What it does, the LLM pipeline, and who wrote what.">
+<meta name="description" content="Case study: LendMatrix, software for merchant cash advance lenders. What it does, the AI features, and who wrote what.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,40 +40,22 @@
   </div>
   <p>These measure different things, so I give all four. Most of the code that's there is mine. Since April he has done more of the day-to-day work than I have.</p>
   <p>I wrote most of it with Claude Code, so "my lines" means lines committed under my name. A third person set up the original scaffold in the first week.</p>
-  <p>The parts I created include sign-in and roles, the tenant checks, Stripe billing and the LLM services.</p>
+  <p>The parts I wrote most of are the AI features below, payments and collections, the rules lenders set to auto-approve or decline deals, Stripe billing and the internal admin our staff use to manage lender accounts.</p>
 
-  <h2>The LLM pipeline</h2>
-  <p>Merchants send bank statements and other documents, and they arrive messy. The pipeline reads them and gives the underwriter a starting point.</p>
-  <ol class="flow">
-    <li>Documents come in with an application.</li>
-    <li>Claude extracts the fields. It has to answer through a tool call with a fixed schema. If it doesn't, or the reply is cut off, the call fails.</li>
-    <li>Extractions with confidence above 0.92 go straight through. The rest wait in a review queue for a person.</li>
-    <li>The extracted data feeds underwriting scoring.</li>
-  </ol>
-  <p>Some of the work around the pipeline:</p>
+  <h2>The AI features</h2>
+  <p>Here is what they do.</p>
   <ul>
-    <li>Each tenant has its own daily and monthly token caps and a monthly spend cap.</li>
-    <li>AI spend is metered, and the metering has its own tests.</li>
-    <li>The extraction schemas are code in the repo and go through review like any other change.</li>
+    <li>For underwriting, a lender uploads bank statements, Claude reads them, and the product grades the deal with a risk score and its reasons.</li>
+    <li>DealBot is a chat assistant that answers questions about a lender's own deals. Each user only sees what their role allows.</li>
+    <li>Claude also reads tax returns and IDs. A bank-statement reading that isn't confident enough is flagged for a person to review. The second engineer wrote most of that review queue.</li>
   </ul>
+  <p>Each lender has its own AI budget, and usage is tracked against it.</p>
 
   <h2>What it's built with</h2>
   <p>The UI is React and Next.js with Chakra UI. The services are Node and TypeScript on Postgres through Prisma, with BullMQ for background jobs. It uses Stripe, Plaid, Clerk and Sentry, deploys to Render, and runs its checks in GitHub Actions.</p>
-  <div class="scroll">
-  <table>
-    <thead><tr><th>Size on 6 December 2026</th><th>Count</th></tr></thead>
-    <tbody>
-      <tr><td>Database models</td><td class="num">345</td></tr>
-      <tr><td>SQL migrations</td><td class="num">400</td></tr>
-      <tr><td>Test files, services and UI</td><td class="num">6,365</td></tr>
-      <tr><td>CI workflow files</td><td class="num">32</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="note">Counted from the main branch of both repos. These are totals for the whole codebase, not my share of it.</p>
 
   <h2>What I can't show here</h2>
-  <p>The code is private because it's a commercial product. I haven't put customer names, customer counts or revenue on this page. I can walk through the architecture and the pipeline on a call. <a href="https://www.linkedin.com/in/jbelmana">LinkedIn</a> is the best way to reach me.</p>
+  <p>The code is private because it's a commercial product. I haven't put customer names, customer counts or revenue on this page. I can walk through how it's built on a call. <a href="https://www.linkedin.com/in/jbelmana">LinkedIn</a> is the best way to reach me.</p>
 </main>
 
 <footer class="site">
