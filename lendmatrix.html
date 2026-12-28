@@ -26,20 +26,20 @@
   <p>A lender takes in an application, collects the merchant's documents, underwrites the deal, sends an offer and then services what it funds. Each lender is a separate tenant with its own users and roles, and billing runs through Stripe.</p>
 
   <h2>Who wrote what</h2>
-  <p>I co-founded LendMatrix and I'm its architect. For the first six months it was mostly me. A second engineer joined in April 2026. We co-own the code now, and CODEOWNERS lists both of us.</p>
+  <p>I co-founded LendMatrix and I'm its architect. For the first six months it was mostly me. A second engineer joined in April 2026 and a third in November, and I onboarded both. The second engineer and I co-own the code, and CODEOWNERS lists both of us.</p>
   <div class="scroll">
   <table>
     <thead><tr><th>Measure</th><th>Mine</th><th>How it was counted</th></tr></thead>
     <tbody>
       <tr><td>Lines in the code today</td><td class="num">about 70%</td><td>git blame over 7,907 source files, December 2026</td></tr>
-      <tr><td>Commits on main</td><td class="num">about 52%</td><td>Both repos, merge commits left out</td></tr>
-      <tr><td>Commits since he joined</td><td class="num">about 33%</td><td>His share is about 57%</td></tr>
-      <tr><td>Merged pull requests</td><td class="num">about 31%</td><td>His share is about 60%. I pushed straight to main before he joined</td></tr>
+      <tr><td>Commits on main</td><td class="num">about 50%</td><td>Both repos, merge commits left out</td></tr>
+      <tr><td>Commits since April 2026</td><td class="num">about 35%</td><td>The second engineer has about 54%, the third about 8%</td></tr>
+      <tr><td>Merged pull requests</td><td class="num">about 28%</td><td>The second engineer has about 57%, the third about 11%. I pushed straight to main before April</td></tr>
     </tbody>
   </table>
   </div>
-  <p>These measure different things, so I give all four. Most of the code that's there is mine. Since April he has done more of the day-to-day work than I have.</p>
-  <p>I wrote most of it with Claude Code, so "my lines" means lines committed under my name. A third person set up the original scaffold in the first week.</p>
+  <p>These measure different things, so I give all four. Most of the code that's there is mine. Since April the other two have done more of the day-to-day work than I have. Commit and pull request counts are from 28 December 2026.</p>
+  <p>I wrote most of it with Claude Code, so "my lines" means lines committed under my name. Someone else set up the original scaffold in the first week.</p>
   <p>The parts I wrote most of are the AI features below, payments and collections, the rules lenders set to auto-approve or decline deals, Stripe billing and the internal admin our staff use to manage lender accounts.</p>
 
   <h2>The AI features</h2>
