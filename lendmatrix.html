@@ -31,7 +31,7 @@
   <table>
     <thead><tr><th>Measure</th><th>Mine</th><th>How it was counted</th></tr></thead>
     <tbody>
-      <tr><td>Lines in the code today</td><td class="num">about 70%</td><td>git blame over 7,907 source files, December 2026</td></tr>
+      <tr><td>Lines in the code today</td><td class="num">about 70%</td><td>git blame, early December 2026</td></tr>
       <tr><td>Commits on main</td><td class="num">about 50%</td><td>Both repos, merge commits left out</td></tr>
       <tr><td>Commits since April 2026</td><td class="num">about 35%</td><td>The second engineer has about 54%, the third about 8%</td></tr>
       <tr><td>Merged pull requests</td><td class="num">about 28%</td><td>The second engineer has about 57%, the third about 11%. I pushed straight to main before April</td></tr>
@@ -40,14 +40,13 @@
   </div>
   <p>These measure different things, so I give all four. Most of the code that's there is mine. Since April the other two have done more of the day-to-day work than I have. Commit and pull request counts are from 28 December 2026.</p>
   <p>I wrote most of it with Claude Code, so "my lines" means lines committed under my name. Someone else set up the original scaffold in the first week.</p>
-  <p>The parts I wrote most of are the AI features below, payments and collections, the rules lenders set to auto-approve or decline deals, Stripe billing and the internal admin our staff use to manage lender accounts.</p>
+  <p>The parts I wrote most of are the AI underwriting report, DealBot, the AI budgets, payments and collections, the rules lenders set to auto-approve or decline deals, Stripe billing and the internal admin our staff use to manage lender accounts.</p>
 
   <h2>The AI features</h2>
-  <p>Here is what they do.</p>
   <ul>
     <li>For underwriting, a lender uploads bank statements, Claude reads them, and the product grades the deal with a risk score and its reasons.</li>
     <li>DealBot is a chat assistant that answers questions about a lender's own deals. Each user only sees what their role allows.</li>
-    <li>Claude also reads tax returns and IDs. A bank-statement reading that isn't confident enough is flagged for a person to review. The second engineer wrote most of that review queue.</li>
+    <li>I wrote the Claude side of document reading for tax returns and IDs. The second engineer wrote most of the rest of document reading, including the queue where a person reviews a bank-statement reading the product isn't sure about.</li>
   </ul>
   <p>Each lender has its own AI budget, and usage is tracked against it.</p>
 
@@ -55,7 +54,7 @@
   <p>The UI is React and Next.js with Chakra UI. The services are Node and TypeScript on Postgres through Prisma, with BullMQ for background jobs. It uses Stripe, Plaid, Clerk and Sentry, deploys to Render, and runs its checks in GitHub Actions.</p>
 
   <h2>What I can't show here</h2>
-  <p>The code is private because it's a commercial product. I haven't put customer names, customer counts or revenue on this page. I can walk through how it's built on a call. <a href="https://www.linkedin.com/in/jbelmana">LinkedIn</a> is the best way to reach me.</p>
+  <p>The code is private because it's a commercial product. I haven't put customer names, customer counts or revenue on this page. I'm happy to talk about my work on it on a call. <a href="https://www.linkedin.com/in/jbelmana">LinkedIn</a> is the best way to reach me.</p>
 </main>
 
 <footer class="site">

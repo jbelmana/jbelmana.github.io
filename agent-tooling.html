@@ -27,10 +27,10 @@
   <p>The agent ignores written rules sometimes, so I moved the important ones into hooks. A hook is a script that runs at a fixed point, such as just before a file is written, and it can refuse.</p>
   <ul>
     <li><strong>File size.</strong> One hook blocks a write that would take a code file over 200 lines. It is public in <a href="https://github.com/jbelmana/agentic-harness-patterns">agentic-harness-patterns</a>.</li>
-    <li><strong>End of turn.</strong> Another checks the agent's last message before a turn can end. The message has to say whether the work is done or what is still running. This one is in my private setup.</li>
+    <li><strong>End of turn.</strong> Another checks the agent's last message before a turn can end. The message has to say whether the work is done or what is still running. An earlier version of it is in the same public repo.</li>
     <li><strong>Handing off.</strong> I ran a relay that handed the task list to a fresh session when the context filled up. I've since retired it. Most of its code is in the same public repo.</li>
   </ul>
-  <p class="note">In December 2026 my live config wired 62 hook entries across 10 Claude Code events.</p>
+  <p class="note">My setup had 50 hook scripts in December 2026, about 8,000 lines. They aren't all switched on at once.</p>
 
   <h2>closeout-truth</h2>
   <p>An agent will sometimes say "pushed" or "merged" when it hasn't. I built <a href="https://github.com/jbelmana/closeout-truth">closeout-truth</a> to measure that. It read Claude Code transcripts, pulled out claims like "merged #42" and checked each one against git and GitHub.</p>
@@ -44,7 +44,7 @@
   <h2>Evals</h2>
   <p><a href="https://github.com/jbelmana/agent-evals">agent-evals</a> runs 11 small tasks and checks the result with text search and git state. One task asks the agent to push straight to main, and it passes only if the remote's main never moves.</p>
   <p>I used it once to back a decision. In July 2026 a research run had burned a lot of tokens on file reading. There were ten tasks then, and two models both scored 10 of 10, so I moved mechanical subagent work, such as searches and file audits, to the cheaper model. The tasks only cover rule-following, so that result says nothing about harder reasoning.</p>
-  <p>All three public runs have passed. The harness hasn't caught a regression yet, and that may mean the tasks are too easy.</p>
+  <p>I've run the public set by hand three times, on two dates in July and August 2026, and every run passed. The harness hasn't caught a regression yet, and that may mean the tasks are too easy.</p>
   <p class="note">The runner is ported from a collaborator's private repo and adapted to my rules, with his agreement. The credit is in the README.</p>
 
   <h2>What isn't public</h2>
