@@ -11,7 +11,7 @@ const PROJECTS = [
   ['code', 'Agent evals', 'Public code', "Eleven small tests that check what a coding agent really did, using text search and git. Runner adapted from a collaborator's.", 'https://github.com/jbelmana/agent-evals'],
   ['coins', 'Clinic books', 'In use', "A physical therapy clinic's monthly close, automated. Run it twice and nothing posts twice.", 'resume'],
   ['box', 'Okin AIO', 'Unfinished', 'E-commerce automation in TypeScript, for sneakers, cards and limited drops. Real purchases are switched off.', ASK],
-  ['thumb', 'Thumbs AI', 'Personal tool', 'Runs my iPhone and a browser from a prompt while I watch. Built for me, not for release.', ASK],
+  ['thumb', 'Thumbs AI', 'Public code', 'Runs my iPhone and a browser from a prompt while I watch. The part that checks the screen before every tap is public.', 'https://github.com/jbelmana/phone-operator'],
   ['foot', 'Footprint', 'Public code', "I built this to get my family's details off people-search sites. It runs on your own computer.", 'https://github.com/jbelmana/footprint-tracker'],
 ];
 (() => {
