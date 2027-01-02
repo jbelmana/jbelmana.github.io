@@ -9,7 +9,7 @@ const PROJECTS = [
   ['error', 'I pushed it', 'Retired', "My coding agent said it pushed. It hadn't. So I built a checker.", 'pushed'],
   ['shield', 'Agent debate', 'Public code', 'AI agents argue a decision. Code checks every number they use, and a wrong one costs the agent its vote.', 'https://github.com/jbelmana/grounded-debate'],
   ['code', 'Agent evals', 'Public code', "Eleven small tests that check what a coding agent really did, using text search and git. Runner adapted from a collaborator's.", 'https://github.com/jbelmana/agent-evals'],
-  ['coins', 'Clinic books', 'In use', "A physical therapy clinic's monthly close, automated. Run it twice and nothing posts twice.", 'resume'],
+  ['coins', 'Clinic books', 'In use', "A physical therapy clinic's monthly royalty report, mostly automated. Code sorts the bank export, works out the figure, fills in the form and checks the charge.", 'resume'],
   ['box', 'Okin AIO', 'Unfinished', 'E-commerce automation in TypeScript, for sneakers, cards and limited drops. Real purchases are switched off.', ASK],
   ['thumb', 'Thumbs AI', 'Public code', 'Runs my iPhone and a browser from a prompt while I watch. The part that checks the screen before every tap is public.', 'https://github.com/jbelmana/phone-operator'],
   ['foot', 'Footprint', 'Public code', "I built this to get my family's details off people-search sites. It runs on your own computer.", 'https://github.com/jbelmana/footprint-tracker'],
